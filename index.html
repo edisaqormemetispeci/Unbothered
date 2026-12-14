@@ -376,7 +376,7 @@ var V={
 today:function(){var a=agenda(sel),isT=sel===today();
  var td=all('todo').filter(function(i){return i.d===sel||(isT&&!i.done&&i.d&&i.d<sel)}).sort(function(x,y){return (x.done-y.done)||(x.d||'').localeCompare(y.d||'')});
  var w=all('wor'),wo=w.filter(function(i){return !i.over}).length,j=items.get('j-'+sel),g=all('good'),rg=g.length?g[Math.floor(Math.random()*g.length)]:null;
- return '<p class="hello">'+(isT?HI[parse(sel).getDate()%HI.length]:(sel<today()?'throwback':'coming up'))+'</p><h1>'+dt(DAYS[parse(sel).getDay()].toLowerCase()+(isT?'':''))+'</h1><p class="date">'+esc(long(sel))+'</p>'+weekStrip()+
+ return '<p class="hello">'+(isT?HI[parse(sel).getDate()%HI.length]:(sel<today()?'throwback':'coming up'))+'</p><h1>'+dt(parse(sel).toLocaleDateString('en',{weekday:'long'}).toLowerCase())+'</h1><p class="date">'+esc(long(sel))+'</p>'+weekStrip()+
  '<h2>'+inl('the plan')+'</h2>'+(a.length?'<div class="list">'+a.map(function(i){return itemRow(i,sel)}).join('')+'</div>':'<div class="empty"><b>nothing booked</b>a free day is still a flex.</div>')+'<button class="add" data-new="evt">+ add something just for this day</button>'+
  '<h2>'+inl('to-do')+'</h2>'+(td.length?'<div class="list">'+td.map(todoRow).join('')+'</div>':'<div class="empty">no to-dos for this day. look at you.</div>')+'<button class="add" data-new="todo">+ add a to-do for this day</button>'+
  (rg?'<h2>'+inl('remember')+'</h2><div class="gd">'+goodCard(rg)+'</div>':'')+
