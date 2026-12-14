@@ -1154,9 +1154,10 @@ window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(
 
 // ---- backup
 function backup(){var out={app:'unbothered',v:1,at:Date.now(),items:Array.from(items.values()),pics:{}};
- var ids=all('spend').concat(all('song')).map(function(i){return i.img}).filter(Boolean);
+ var ids=[];JSON.stringify(out.items,function(k,v){if((k==='img'||k==='pid')&&typeof v==='string'&&v)ids.push(v);return v});
  Promise.all(ids.map(function(id){return (pics.has(id)?Promise.resolve(pics.get(id)):pget(id).catch(function(){return null})).then(function(p){if(p)out.pics[id]=p})})).then(function(){
-  var bl=new Blob([JSON.stringify(out)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='unbothered-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);toast('backup made · save it to Files')})}
+  var js=JSON.stringify(out),fn='unbothered-backup-'+today()+'.json';try{var fl=new File([js],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:fn}).then(function(){toast('backup saved')}).catch(function(){});return}}catch(e){}
+  var bl=new Blob([js],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='unbothered-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);toast('backup made · save it to Files')})}
 $('#rsf').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var fr=new FileReader();
  fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||o.app!=='unbothered'||!Array.isArray(o.items))throw 0;
   var ps=Object.keys(o.pics||{}).filter(function(id){return typeof o.pics[id]==='string'&&o.pics[id].indexOf('data:image/')===0});
