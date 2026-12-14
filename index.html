@@ -804,8 +804,8 @@ function wMotion(e){var a=e.accelerationIncludingGravity||e.acceleration;if(!a)r
 function wShake(){var b=document.getElementById('wbx');if(!b)return;b.classList.remove('jig');void b.offsetWidth;b.classList.add('jig');wSh++;var d=document.getElementById('wdots');if(d)d.innerHTML='●●●'.slice(0,wSh)+'○○○'.slice(wSh);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
  if(wSh>=3){wSh=99;setTimeout(function(){b.classList.add('open');setTimeout(function(){wStage(1)},1250)},250)}}
 function wStage(n){var st=document.getElementById('wst');if(!st)return;
- if(n===0){wSh=0;st.innerHTML='<button class="wbx" id="wbx" aria-label="shake to unbox">'+WBOX+'</button><p class="wh">shake your phone, or tap the box 3 times</p><p class="wdots" id="wdots">○○○</p>';
-  document.getElementById('wbx').onclick=function(){if(!wMot&&window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){wMot=true;DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted')window.addEventListener('devicemotion',wMotion)}).catch(function(){})}wShake()};
+ if(n===0){wSh=0;st.innerHTML='<button class="wbx" id="wbx" aria-label="shake to unbox">'+WBOX+'</button><p class="wh">tap the box 3 times to unbox it</p><p class="wdots" id="wdots">○○○</p>';
+  document.getElementById('wbx').onclick=function(){wShake()};
   if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission!=='function')window.addEventListener('devicemotion',wMotion)}
  else if(n===1){st.innerHTML='<button class="wil" id="wil" aria-label="crack the willow">'+WSTICK+'<span class="cr">CRACK!</span></button><p class="wh">spark the middle and break it in half</p><div class="burst" id="burst"></div>';
   document.getElementById('wil').onclick=function(){var w=this;if(w.classList.contains('crk'))return;w.classList.add('crk');if(navigator.vibrate)try{navigator.vibrate([20,40,60])}catch(e){}var bu=document.getElementById('burst'),h='',sy=['✦','★','✧','♥'];
